@@ -1,0 +1,703 @@
+% Independent preprint. Uses the unmodified JMLR preprint style.
+\documentclass[twoside,11pt]{article}
+\usepackage[preprint]{jmlr2e}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\hypersetup{pdftitle={Sum-Product Growth from Individual Degree Bounds},pdfauthor={}}
+\ShortHeadings{Sum--Product Growth from Individual Degree Bounds}{}
+\firstpageno{1}
+
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\core}{\operatorname{core}}
+\newcommand{\size}[1]{\lvert #1\rvert}
+\newcommand{\dd}{\deg_{\Q}}
+
+\begin{document}
+\title{Sum--Product Growth from Individual Degree Bounds}
+\author{}
+\maketitle
+\thispagestyle{plain}
+
+\begin{abstract}
+A set of quadratic numbers can generate a number field of exponential degree.
+Does this freedom allow both its sums and its products to concentrate?
+We prove that a bound on the degree of each element suffices for near-maximal
+growth at every prescribed number of terms. More generally, if an arbitrary
+$N$-element set in a field of characteristic zero contains $m$ elements of
+degree at most $d$, the larger of its two $h$-fold sets has size at least
+$Nm^{h-1}N^{-\eps}$ for fixed $d,h,\eps$ and large $N$.
+This gives a sharp exponent, in a range of power savings, for the number
+of low-degree elements in real counterexamples. We use the three-set
+theorem of Alp\"oge, Anonymous and Claude over a single number field.
+We localize collisions to control two unrestricted sets, then use Galois
+stabilizers to descend to a field of degree at most $d$. The Lean proofs
+take the arithmetic input and the examples used for sharpness as explicit
+hypotheses.
+\end{abstract}
+\begin{keywords}
+sumsets, product sets, algebraic degree, Galois groups, additive combinatorics
+\end{keywords}
+
+\section{How much algebraic complexity is necessary?}
+
+There are two ways to measure the complexity of a finite collection of algebraic
+numbers. One can ask for the degree of each number, or for the degree of a
+field containing all of them. For the square roots of $m$ distinct primes
+these measures are $2$ and $2^m$. The gap matters in the sum--product
+problem of \citet{ES}. A theorem over one number field gives a threshold
+that depends on the second measure. Meanwhile, the real counterexamples of
+\citet{BSSZ} can be taken to consist of algebraic numbers. Which measure has to grow
+for such examples to exist?
+
+Our answer controls even a subset of low-degree elements. In a field of
+characteristic zero, write $\dd x=[\Q(x):\Q]$ for algebraic $x$ and put
+$\dd x=\infty$ otherwise. For a finite set $A$, let
+\[
+ A_{\le d}=\{x\in A:\dd x\le d\},\qquad
+ P_h(A)=\max\{\size{hA},\size{A^{(h)}}\}.
+\]
+Here $hA$ and $A^{(h)}$ consist of sums and products of $h$ elements of
+$A$, respectively, with repetition allowed. All fields below have characteristic
+zero. We use $A+B$ and $AC$ for the ordinary two-set operations.
+
+\begin{theorem}[Growth from a subset]\label{th:main}
+Fix integers $d\ge1$ and $h\ge2$ and a real $\eps>0$. For every finite set
+$A$ of size $N$ sufficiently large in terms of $d,h,\eps$ alone,
+\begin{equation}\label{eq:joint}
+ P_h(A)\ \ge\ N\,\size{A_{\le d}}^{h-1}N^{-\eps}.
+\end{equation}
+In particular, if every element has degree at most $d$, then
+$P_2(A)\ge N^{2-\eps}$ and $P_h(A)\ge N^{h-\eps}$.
+\end{theorem}
+
+At $h=2$ the lower bound is proportional to the number of low-degree
+inputs, with a factor $N^{1-\eps}$. This factor depends on the size of the
+entire set. For sets with unusually few sums and products the distinction
+leads to a stronger restriction on their composition.
+
+\begin{corollary}\label{cor:few}
+For fixed $h,d$ as above and any $\eps>0$, for all sufficiently large $N$,
+\begin{equation}\label{eq:few}
+ P_h(A)\le N^{h-\delta}
+ \quad\Longrightarrow\quad
+ \size{A_{\le d}}\le N^{1-\delta/(h-1)+\eps}.
+\end{equation}
+The threshold is independent of $\delta>0$.
+\end{corollary}
+
+Indeed, use \eqref{eq:joint} with $(h-1)\eps$ in place of $\eps$ and take
+an $(h-1)$st root. At $h=2$ the exponent is $1-\delta+\eps$.
+Applying only the two-term conclusion to $A_{\le d}$ would give
+$1-\delta/2+o(1)$. Section~\ref{sec:sharp} shows that the exponent in
+\eqref{eq:few} is best possible up to $\eps$ in an explicit range, even
+for counting rational elements.
+
+\subsection{The asymmetric statement}
+
+The key is that only the set shared by the two operations needs a degree
+bound. Call this set $A$ the pivot. For a size cap $N$ write
+$\mathcal E_\eps(A,B,C;N)$ for the alternative
+\begin{equation}\label{eq:three}
+ \size{A+B}>\size A\size B N^{-\eps}
+ \qquad\text{or}\qquad
+ \size{AC}>\size A\size C N^{-\eps}.
+\end{equation}
+Throughout the three-set statements, $A,B,C$ are nonempty, each has at
+most $N$ elements and $0\notin A\cup C$. The set $B$ may contain zero.
+
+\begin{theorem}[One restricted set]\label{th:three}
+For every integer $d\ge1$ and $\eps>0$, there is an $N_0(d,\eps)$ such that
+\eqref{eq:three} holds whenever $N\ge N_0(d,\eps)$ and $A=A_{\le d}$.
+The sets $B$ and $C$ may contain transcendental elements.
+\end{theorem}
+
+Fix $A$ and $N$. If any admissible $B$ fails the sum inequality, then
+\emph{every} admissible $C$ satisfies the product inequality. Consequently,
+one operation works against all its partners. This is the reason that the
+loss for a small subset occurs exactly $h-1$ times in \eqref{eq:joint}.
+
+\subsection{Previous results and the arithmetic input}
+
+\citet[Theorem 11]{BC} already work with individual degrees. Under
+$\size{AA}<K\size A$ they give additive expansion against arbitrary
+complex sets, with a factor $K^{-C(d,\eps)}$ in their lower bound.
+At $K$ of order $N^{1-\delta}$ this factor can consume the desired gain.
+Their Corollary 12 gives growth beyond any prescribed power $N^m$ at
+some fold $\ell(d,m)$. Here $h$ is specified before the estimate and the
+power is arbitrarily close to $h$. Our proof is independent of those results.
+The example with square roots of primes also appears in the withdrawn
+note of \citet[Proposition 3.8]{FA}.
+
+For $j\ge0$ put $T_0(x)=x$ and $T_{j+1}(x)=2^{T_j(x)}$.
+Write $\mathcal F(D,N,\rho)$ for the assertion that
+$\mathcal E_\rho(A,B,C;N)$ holds for all admissible triples in any
+\emph{one} number field $F$ with $[F:\Q]\le D$. Our only external
+sum--product input for the lower bounds is the following result.
+
+\begin{theorem}[Common field, \citealp{AAC}]\label{th:field}
+For positive integers $D$ and $q$,
+\[
+ N\ge T_9(10^9 q^2+D)\quad\Longrightarrow\quad
+ \mathcal F(D,N,1/q).
+\]
+\end{theorem}
+
+This is the \texttt{ThreeSets} part of the released statement with $q=n+1$.
+The separate \texttt{ManyTerms} result concerns a common field as well.
+The rewriting by \citet{LS} gives the sufficient threshold
+$T_9(700q+[F:\Q])$. Either form suffices. In particular, at fixed
+$D,\rho>0$ we can use $\mathcal F(D,N,\rho)$ for all large $N$ by taking
+$1/q\le\rho$. For $D=0$ the assertion is vacuous.
+
+We give a transfer argument that keeps the degree parameter of this input.
+First, a failure of expansion can be witnessed with partners of bounded
+individual degree. Second, we select a subfield inside many of the pivot
+fields $\Q(a)$. For most pairs their output then determines a bounded list
+of possible pairs of fields. A linear functional to the selected subfield
+preserves addition. For multiplication, controlling this list limits how
+many projected values one product can produce.
+
+\section{Localizing the partners}\label{sec:loc}
+
+A small image does not force a partner set to be algebraic. Translating
+by a transcendental constant already defeats such a claim for sums.
+We instead normalize a small part of the set around a carefully chosen
+point. The selection uses a minimality argument related to the choice of
+a small-growth subset in \citet[Section 2]{Petridis}.
+
+\begin{lemma}[Localization]\label{lem:local}
+Let $A=A_{\le d}$ and $B$ be nonempty. Suppose
+$\size{A\star B}\le t\size B$ for $\star$ equal to addition or multiplication.
+In the multiplicative case assume $0\notin A\cup B$. If $r\ge1$ is integral,
+$u\ge1$ and $\size B\le u^r$, there is a nonempty $V$ with
+\[
+ \size V\le\size B,\qquad V=V_{\le d^{2r}},\qquad
+ \size{A\star V}\le tu\size V.
+\]
+In the multiplicative case $0\notin V$.
+\end{lemma}
+
+\begin{proof}
+Among nonempty $U\subseteq B$ with $\size{A\star U}\le t\size U$ choose
+one of least cardinality. For $W\subseteq U$, at most $t\size W$ outputs
+are lost on removing $W$. Indeed, for $W\ne\varnothing$ the remaining
+image has size at least $t\size{U\setminus W}$ by minimality, also when
+the remainder is empty.
+
+Fix $b_0\in U$. Normalize $x$ to $z(x)=x-b_0$ for sums and to
+$z(x)=x/b_0$ for products. Put
+$V_i=\{x\in U:\dd z(x)\le d^{2i}\}$. These sets are nested and
+$b_0\in V_0$. If $a\star x=a'\star y$ with $x\in V_i$, $y\in U$ and
+$a,a'\in A$, then
+\[
+ z(y)=(a-a')+z(x) \quad\text{or}\quad z(y)=(a/a')z(x),
+\]
+respectively. In either case $z(y)$ lies in a compositum of degree at
+most $d^{2i+2}$. Hence all outputs of $A\star V_i$ disappear on removing
+$V_{i+1}$, and $\size{A\star V_i}\le t\size{V_{i+1}}$.
+Some $i<r$ satisfies $\size{V_{i+1}}\le u\size{V_i}$, since otherwise
+$\size{V_r}>u^r$. Taking $V=z(V_i)$ preserves both cardinalities in
+the ratio and gives the claim.
+\end{proof}
+
+If \eqref{eq:three} fails, apply Lemma~\ref{lem:local} separately to
+$B$ and $C$ with $t=\size A N^{-\eps}$, $u=N^{\eps/2}$ and
+$r\eps/2\ge1$. The same pivot then violates
+$\mathcal E_{\eps/2}$ with both partners of degree at most
+$e=d^{2r}$ element by element. The size cap is unchanged. We need no
+lower bound on the sizes of the new partners.
+
+\section{Descent for a pair of bounded degrees}\label{sec:gal}
+
+After localization, all elements lie in a finite extension of $\Q$.
+Embed that extension in a finite Galois extension $L/\Q$. This preserves
+the degrees, all equalities and all cardinalities under consideration.
+We impose no bound on $[L:\Q]$. Write $G=\Gal(L/\Q)$,
+$S_x=\{\sigma\in G:\sigma x=x\}$ and $T_x=\core_G(S_x)$, the intersection
+of all conjugates of $S_x$. Thus $T_x$ fixes every conjugate of $x$ and
+$[G:S_x]=\dd x$.
+
+\subsection{Selecting a field inside the pivot fields}
+
+For $H\le G$ and $S_a\le H$, call $(a,b)$ good if
+\begin{equation}\label{eq:good}
+ H\ \subseteq\ T_b S_a .
+\end{equation}
+The right side is a subgroup since $T_b$ is normal. In field language,
+$F=L^H$ lies inside $\Q(a)$, and goodness says that the intersection
+of $\Q(a)$ with the normal closure of $\Q(b)$ is contained in $F$.
+This formulation distinguishes the two entries of the pair.
+
+\begin{lemma}[Selection]\label{lem:extract}
+Let $A=A_{\le d}$ be nonempty, $R\ge1$ and
+$\ell=\lfloor\log_2 d\rfloor$. There are a subgroup $H$ with $[G:H]\le d$
+and a nonempty $X\subseteq A$ such that
+\[
+ S_a\le H\quad(a\in X),\qquad \size A\le \size X R^\ell .
+\]
+For every $b$ of degree at most $e$, at most $E(e)\size X/R$ pairs
+$(a,b)$ with $a\in X$ fail \eqref{eq:good}, where $E(e)=2^{e^e}$.
+If $[G:H]>d/2$, every such pair is good.
+\end{lemma}
+
+\begin{proof}
+For $U\le G$ let $X_U=\{a\in A:S_a\le U\}$. Maximize
+$\size{X_U}R^{\lfloor\log_2[G:U]\rfloor}$ and write $H$ for a maximizer,
+$X=X_H$. Comparison with $G$ gives nonemptiness. Any $a\in X$ gives
+$[G:H]\le [G:S_a]\le d$, proving the size estimate. A proper subgroup
+$U<H$ has index in $G$ at least twice that of $H$. Thus
+\begin{equation}\label{eq:reg}
+ \size{X_U}\le \size X/R\qquad (U<H).
+\end{equation}
+
+A subgroup of index $s$ has at most $2^s$ overgroups, since each is a
+union of cosets. The action on $G/S_b$ has kernel $T_b$, giving
+$[G:T_b]\le e^e$. For a bad pair let $V=T_bS_a$. Then
+$H\cap V<H$ and $a\in X_{H\cap V}$. Sum \eqref{eq:reg} over the at most
+$E(e)$ possibilities for $V$. Finally, if $[G:H]>d/2$, every
+$S_a\le H$ with $a\in X$ equals $H$, so \eqref{eq:good} is automatic.
+\end{proof}
+
+\subsection{What an output determines}
+
+For this $H$, write $\tr x=\sum_{\sigma\in H}\sigma x$, the trace to $F$.
+The label of a pair is the ordered pair of subgroups
+\[
+ \lambda(a,b)=(H\cap S_a,H\cap S_b).
+\]
+They fix the fields $F(a)$ and $F(b)$, respectively. The next lemma
+limits the number of labels for a given output. A label can still occur
+in many representations.
+
+\begin{lemma}[Recovery]\label{lem:recover}
+For a good pair with $a\in X$ and $\dd b\le e$, put $y=a+b$.
+Alternatively put $y=ab$ if $ab\ne0$ and $\tr a\ne0$. Then
+\[
+ H\cap S_y\ \le\ S_a\cap S_b .
+\]
+In either case a given $y$ has at most $M(d,e)=2^{2de}$ labels among
+the indicated good pairs.
+\end{lemma}
+
+\begin{proof}
+Take $\sigma\in H\cap S_y$. By \eqref{eq:good}, write
+$\sigma=\tau s$ with $\tau\in T_b$ and $s\in S_a$. Then $\tau\in H$,
+$\tau a=\sigma a$, and $\tau$ fixes both $b$ and $\sigma b$.
+In the additive case $v=\tau a-a=b-\sigma b$ is fixed by $\tau$.
+If $v\ne0$ then $(\tau-1)(a/v)=1$. This contradicts
+$\tr((\tau-1)z)=0$ for all $z$, since $\tr 1=\size H$.
+In the multiplicative case $v=\tau a/a=b/(\sigma b)$ is fixed by $\tau$.
+If $v\ne1$ then $(\tau-1)(a/(v-1))=a$, contradicting $\tr a\ne0$.
+Thus $\sigma$ fixes $a$ and hence $b$.
+
+For either operation $J=H\cap S_y$ contains $S_a\cap S_b$ because
+$S_a\le H$. In particular $[G:J]\le de$. Each component of the label
+contains $J$ by the first part. There are at most $2^{de}$ possibilities
+for each component.
+\end{proof}
+
+The trace condition is needed in this argument. With $H=G$ in
+$\Q(\sqrt2,\sqrt3)$, the pair $(\sqrt2,\sqrt3)$ is good. Simultaneous
+sign change fixes its product and moves both entries.
+
+\begin{lemma}[Equal labels]\label{lem:label}
+Suppose $(a,b)$ and $(a',b')$ have the same label, $a\in X$, and
+$(a,b)$ is good.
+\begin{enumerate}
+\item If $a+b=a'+b'$ and $\tr a=\tr a'=0$, the pairs coincide.
+\item If $ab=a'b'\ne0$, then $f(a)f(b)=f(a')f(b')$ for every
+$F$-linear map $f:L\to F$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Anything fixed by both components of the label belongs to $F$.
+Indeed, each $\sigma\in H$ factors as above with
+$\tau\in H\cap T_b\le H\cap S_b$ and $s\in H\cap S_a$.
+For sums, $a-a'=b'-b$ is fixed by both components, using the two
+expressions for this difference. Its trace is zero, and the trace on $F$
+is multiplication by $\size H$. Hence $a=a'$ and $b=b'$.
+For products the same argument puts $v=a/a'=b'/b$ in $F$.
+Since $a=va'$ and $b'=vb$, linearity gives the claim.
+\end{proof}
+
+\subsection{Counting after projection}
+
+Write $E=E(e)$ and $M=M(d,e)$. Partition $X$ into $Y$, where the trace
+vanishes, and $Z=X\setminus Y$. For the additive partner $B$, Lemmas
+\ref{lem:recover} and~\ref{lem:label} give
+\begin{equation}\label{eq:Y}
+ \size Y\size B \le M\size{A+B}+E\size X\size B/R.
+\end{equation}
+Indeed, good pairs in $Y\times B$ inject into the pairs consisting of
+a sum and a label. The last term counts all possible exceptions by
+Lemma~\ref{lem:extract}.
+
+Choose an $F$-linear functional $f:L\to F$ injective on
+$Z\cup B\cup C\cup\{0\}$. In the dual space, each nonzero difference
+of two points excludes one proper hyperplane. Finitely many such
+hyperplanes cannot cover a vector space over the infinite field $F$.
+Equivalently, one can add a multiple of a functional separating a new
+pair, avoiding the finitely many scalars that spoil earlier separations.
+In particular, nonzero inputs stay nonzero. We have
+\begin{align}
+ \size{f(Z)+f(B)} &\le \size{A+B},\label{eq:sum}\\
+ \size{f(Z)f(C)} &\le M\size{AC}+E\size X\size C/R.\label{eq:prod}
+\end{align}
+For \eqref{eq:sum} use additivity. For \eqref{eq:prod}, on good pairs the
+projected product is determined by the original product and the label.
+There are at most $M$ labels for each product since the pivot lies in $Z$.
+Each exceptional pair costs at most one more value. This is the only
+multiplicative property of the projection that we use.
+
+\section{Transferring the three-set estimate}\label{sec:transfer}
+
+We keep the losses explicit because a small change in the choice of
+field will allow $d$ to grow. Set
+\begin{equation}\label{eq:params}
+ \ell=\lfloor\log_2 d\rfloor,\quad
+ \kappa=\frac{\eps}{8(\ell+1)},\quad
+ r\ge 2/\eps,\quad e=d^{2r},\quad R=N^{2\kappa},
+\end{equation}
+where $r$ is a positive integer. Assume $N>1$.
+
+\begin{proposition}[Finite transfer]\label{prop:transfer}
+The conclusion of Theorem~\ref{th:three} holds at cap $N$ provided
+\begin{equation}\label{eq:criterion}
+ 4\max\{E(e),M(d,e)\}\le N^\kappa,\qquad
+ \mathcal F(\lfloor d/2\rfloor,N,\kappa),\qquad
+ \mathcal F(d,N,\eps/4).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+By Section~\ref{sec:loc} it suffices to prove
+$\mathcal E_{\eps/2}$ with the new degree bounds.
+Select $H,X$ by Lemma~\ref{lem:extract}. When $[G:H]\le d/2$ take
+$\rho=\kappa$. Otherwise take $\rho=\eps/4$. In either case the
+common-field estimate at exponent $\rho$ applies to $F=L^H$.
+For a partner $D$ of degree at most $e$ element by element, the number of
+exceptions in $X\times D$ is at most
+$\size X\size D N^{-\rho}/4$. This follows from $E/R\le N^{-\kappa}/4$
+in the first case. In the second case there are no exceptions.
+
+If $\size Y\ge\size X/2$, then $\size Y\size B>\size Y\size B N^{-\rho}$.
+Apply \eqref{eq:Y}. Otherwise apply the common-field estimate to the
+images of $Z,B,C$, using \eqref{eq:sum} and \eqref{eq:prod}. In both
+cases, for some $(D,W)$ equal to $(B,A+B)$ or $(C,AC)$ we obtain
+\[
+ \tfrac12\size X\size D N^{-\rho}
+ < M\size W+\tfrac14\size X\size D N^{-\rho}.
+\]
+Finally, $4MR^\ell\le N^{(2\ell+1)\kappa}\le N^{\eps/4}$ and
+$\rho\le\eps/4$. Therefore
+\[
+ \size W>\frac{\size X\size D N^{-\rho}}{4M}
+ \ \ge\ \size A\size D N^{-\eps/2}.
+\]
+This contradicts a simultaneous failure for the localized partners.
+\end{proof}
+
+For fixed $d,\eps$ and a fixed choice of $r$, the numerical condition in
+\eqref{eq:criterion} holds for all large $N$. Theorem~\ref{th:field}
+supplies the two remaining conditions, proving Theorem~\ref{th:three}.
+
+\section{Iterating one operation}\label{sec:iterate}
+
+We now prove Theorem~\ref{th:main}.
+\begin{proof}
+Let $X=A_{\le d}$ and $m=\size X$. If $m\le1$, translating $A$ by a
+fixed sum of $h-1$ elements gives $\size{hA}\ge N$, which suffices.
+Otherwise put $D=A\setminus\{0\}$ and $U=X\setminus\{0\}$. Use
+Theorem~\ref{th:three} with pivot $U$, cap $N^h$ and exponent
+$\eta=\eps/(2h^2)$. As observed after that theorem, one operation
+expands against every admissible partner by a factor exceeding
+$\size U N^{-h\eta}$.
+
+Starting from $D$, take as successive partners $iD$ for addition or
+$D^{(i)}$ for multiplication, with $1\le i<h$. Each has size at most
+$N^h$, and all the product sets avoid zero. Since $U\subseteq D$,
+the image at step $i$ is contained in the next set. Thus
+\[
+ P_h(A)\ge \size D\big(\size U N^{-h\eta}\big)^{h-1}
+ \ge 2^{-h}N m^{h-1} N^{-(h-1)\eps/(2h)} .
+\]
+Taking $N^{\eps/(2h)}\ge2$ proves \eqref{eq:joint}. Only one step is
+needed when $h=2$.
+\end{proof}
+
+The choice of one operation for the whole iteration also occurs in
+derivations of the common-field many-term bound from the three-set
+estimate \citep{AAC,LS}. Here the initial set $D$ can be much larger
+than the pivot $U$. This accounts for the factor $N$ in \eqref{eq:joint}.
+
+\section{How many rational elements can a counterexample contain?}\label{sec:sharp}
+
+Suppose there are arbitrarily large finite sets $S\subset\R$ with
+\begin{equation}\label{eq:small}
+ P_2(S)\le \size S^{2-c}
+\end{equation}
+for some $c>0$. This is Theorem~1.1 of \citet{BSSZ}.
+For a concrete range we can take $c=101031/10^6$ by
+\citet[Theorem 1.2]{Yu}, whose positive real sets satisfy
+$P_2(S)^{10^6}\le\size S^{1898969}$. We need only an unbounded sequence
+of sizes.
+
+\begin{theorem}[Sharpness]\label{th:sharp}
+Assume \eqref{eq:small}. Fix $h\ge2$ and $0<s<1$. Suppose $s<c$ for
+$h=2$, or $2s<c$ for $h\ge3$. There exist arbitrarily large sets
+$A\subset\R$ of size $N$ with
+\[
+ P_h(A)\le N^{h-(h-1)s},
+ \qquad
+ \size{A_{\le1}}\ge \tfrac18 N^{1-s}.
+\]
+\end{theorem}
+
+\begin{proof}
+Take $S$ as in \eqref{eq:small} with $n=\size S$ large.
+Set $t=n^{1-s}$, $m=\lfloor t/2\rfloor$ and join
+$R=\{0,\ldots,m-1\}$ to $S$. For $A=S\cup R$ we have $n\le N\le2n$,
+so $m\ge t/4\ge N^{1-s}/8$. Overlap between $S$ and $R$ causes no loss.
+
+For either operation let $b_j$ count its $j$-fold outputs on $A$,
+using $b_0=1$ and $b_1=N$. For $j\ge0$,
+\begin{equation}\label{eq:mix}
+ b_{j+2}\le n^{2-c}b_j+Nm^{j+1}.
+\end{equation}
+Indeed, a tuple with at least two entries from $S$ contributes an
+output from a two-term set on $S$ combined with a $j$-term set on $A$.
+Otherwise all but at most one entry lie in $R$. Commutativity removes
+any cost for the positions of these entries.
+
+For $h=2$ and $s<c$ we have $2n^{2-c}\le nt\le Nt$ once $n$ is
+large. Equation~\eqref{eq:mix} gives $b_2\le Nt$. If $2s<c$, then
+$2n^{2-c}\le t^2$ for large $n$. Inducting by steps of two gives
+$b_jt\le Nt^j$ for all $j\ge0$. The initial cases follow from $t\le N$,
+and \eqref{eq:mix} gives
+\[
+ b_{j+2}t\le \tfrac12 t^2 Nt^j+N(t/2)^{j+1}t\le Nt^{j+2}.
+\]
+In both cases $b_h\le Nt^{h-1}\le N^{h-(h-1)s}$, as required.
+\end{proof}
+
+With $s=\delta/(h-1)$ this matches Corollary~\ref{cor:few} up to
+$N^\eps$ for $0<\delta<0.101031$ when $h=2$, and for
+$0<\delta<0.101031(h-1)/2$ when $h\ge3$. It leaves open the full range
+of achievable savings. Improvements to \eqref{eq:small} pass directly
+through the same calculation.
+
+\section{Allowing the degree to grow}\label{sec:quant}
+
+The arithmetic threshold in Theorem~\ref{th:field} has $D$ entering
+additively at the top of a tower. The following calculation retains that
+dependence. The split at $d/2$ in Lemma~\ref{lem:extract} matters here.
+Only fields of degree at most $d/2$ need the smaller exponent $\kappa$.
+
+\begin{theorem}\label{th:uniform}
+For every $\eps>0$ there is a constant $C_\eps$ such that
+Theorem~\ref{th:three} holds for all $d\ge1$ and $N\ge T_9(d+C_\eps)$.
+One may take, for any integer $q\ge8/\eps$,
+\[
+ K=10^9 q^2,\qquad C_\eps=4+q+K+K(64K)^2 .
+\]
+For fixed $h\ge2$ and $\eps>0$, \eqref{eq:joint} and \eqref{eq:few}
+hold for $N\ge T_9(d+C_{h,\eps})$ with a suitable constant independent
+of $d$ and $\delta$.
+\end{theorem}
+
+\begin{proof}
+Take $r=q$ in \eqref{eq:params}. Write $L_0=\ell+1$, $Q=qL_0$
+and $z=d+C_\eps$. Then $1/q\le\eps/4$ and $1/Q\le\kappa$.
+For the two applications of Theorem~\ref{th:field} we need
+\[
+ d+K\le z,\qquad \lfloor d/2\rfloor+K L_0^2\le z.
+\]
+The first follows from the definition. For the second, if $L_0\le64K$
+the last term in $C_\eps$ covers the cost. Otherwise use
+$L_0^3\le32\cdot 2^\ell\le32d$, so $K L_0^2\le d/2$.
+The elementary cube bound follows by checking $\ell=0,1,2,3$
+and observing that the cube grows by a factor at most two thereafter.
+
+For $x,y\le w$ nonnegative integers and $w\ge4$, we have
+$xy\le w^2\le 2^w$ and $x^y\le (2^w)^w\le 2^{2^w}$. Starting with
+$d,q,L_0\le z$ gives $Q,d^2\le T_1(z)$ and $e=(d^2)^q\le T_3(z)$.
+Hence $e^e\le T_5(z)$ and $de\le T_4(z)$, so
+$E(e),M(d,e)\le T_6(z)$. Multiplication by $4$ and raising to $Q$
+give
+\[
+ \big(4\max\{E(e),M(d,e)\}\big)^Q\le T_9(z)\le N.
+\]
+This supplies the remaining condition of Proposition~\ref{prop:transfer}.
+For \eqref{eq:joint} use the same threshold with exponent
+$\eps/(2h^2)$ at cap $N^h$ and increase the constant to cover the
+loss from deleting zero. For \eqref{eq:few} replace $\eps$ by
+$(h-1)\eps$ in \eqref{eq:joint}.
+\end{proof}
+
+Equivalently, the sufficient degree bound grows like the ninth iterated
+base-two logarithm of $N$, up to an additive constant. This is far from
+a characterization. For comparison, \citet[Theorem 1.2]{BSSZ} give,
+for unbounded field degrees $D$ and a fixed absolute constant $C>1$,
+sets of algebraic integers with
+\[
+ X^D\le N\le(CX)^D,\qquad
+ \size{A+A}\le C^D N,\qquad \size{AA}\le2^{-D}N^2 .
+\]
+Taking a fixed $X>C$ yields a power saving on both sides and individual
+degrees at most $D=O(\log N)$. Even at $h=2$, the transition between
+these two degree scales remains open.
+
+\section{Verification and scope}\label{sec:check}
+
+For a numerical instance of both directions take $h=2$, $\delta=1/10$.
+There are arbitrarily large sets of reals with at most $N^{1.9}$ sums
+and at most $N^{1.9}$ products that contain at least $N^{0.9}/8$
+integers. Yet in every such set the number of elements of degree at most
+any fixed $d$ is at most $N^{0.9+\eps}$ for large $N$. This illustrates
+why a bound just on the degree of the field generated by the whole set
+would convey less information.
+
+\subsection{Formal statements}
+
+Table~\ref{tab:lean} lists the main declarations in namespace \texttt{IDSP}.
+The file \texttt{Targets.lean} states the initial goals without reference
+to the proof. For a field in Lean's universe \texttt{Type}, \texttt{Low}
+requires both integrality over $\Q$ and a bound on the degree of the
+minimal polynomial. The first condition excludes transcendental elements,
+whose formal minimal polynomial is zero. Pointwise finite-set powers and
+repeated addition implement tuples with repetition. The abstract results
+in other universes reduce mathematically to the subfield generated by the
+finite input over $\Q$.
+
+\begin{table}[htbp]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Statement & Lean entry points & Input at this step\\
+\midrule
+Lemma~\ref{lem:local} & \texttt{localize}, \texttt{partners} & Collision and size bounds\\
+Lemmas~\ref{lem:extract}--\ref{lem:label} & \texttt{extract}, \texttt{fix\_prod}, \texttt{project\_prod} & Finite group or field data\\
+Proposition~\ref{prop:transfer} & \texttt{threeAt\_of\_field} & Conditions \eqref{eq:criterion}\\
+Results~\ref{th:main}--\ref{th:three} & \texttt{checked}, \texttt{few} & \texttt{Common} via \texttt{joint}\\
+Theorem~\ref{th:sharp} & \texttt{sharpness}, \texttt{fromYu} & Examples \eqref{eq:small}\\
+Theorem~\ref{th:uniform} & \texttt{varying}, \texttt{growingJoint}, \texttt{growingFew} & Theorem~\ref{th:field} via \texttt{growing}\\
+\bottomrule
+\end{tabular}
+\caption{Proof interfaces. The file \texttt{Check.lean} prints definitions,
+types and axiom dependencies.}\label{tab:lean}
+\end{table}
+
+\subsection{External dependencies}
+
+For each loss exponent the hypothesis \texttt{Common} gives a threshold
+uniform in the choice of number field. There are two ways to supply it.
+The declaration \texttt{checkedAAC} uses the bound in
+Theorem~\ref{th:field}. The declaration \texttt{checkedSernau} uses the
+threshold of \citet{LS}. Monotonicity of the tower also lets us use
+the second input throughout Section~\ref{sec:quant}.
+
+The subset estimate takes $k=h-1$ in Lean. For sharpness the parameter
+is $k=h-2$, with $s$ the loss per additional entry. This direction
+only needs the examples. The conversion from integer powers to the
+real exponent is proved in \texttt{fromYu}.
+
+The local proofs in Lean 4.33.1 are implications. The external developments
+use other toolchains. They have separate verification records
+\citep{Suth,SuthS,Yu} and are not imported here. The numerical illustration
+above and the comparison with the logarithmic degree scale using
+\citet[Theorem 1.2]{BSSZ} are paper deductions.
+
+The proof gives no runtime guarantee for finding the subgroup or the
+functional. In particular the ambient field used in Section~\ref{sec:gal}
+can still have very large degree. The small parameter in the arithmetic
+estimate comes from the selected fixed field, even if constructing the
+ambient Galois group explicitly is impractical.
+
+\paragraph{Contributions and disclosure.}
+The individual-degree question and an initial normal-closure approach
+arose in a user-directed AI research discussion. OpenAI Codex developed
+the proof, wrote the Lean files and manuscript, and carried out the local
+checks. The contributions proposed here are the unrestricted-partner
+reduction, the one-sided descent, and their consequences for subsets and
+sharpness. The cited arithmetic theorems and real examples are external
+work. This draft has not undergone independent human review.
+
+\begin{thebibliography}{10}
+\raggedright
+
+\bibitem[Alderliefste(2026)]{FA}
+F.~Alderliefste.
+\href{https://hexagonmath.org/2612.00884v1}{[Note on sum--product and
+square-sum consequences of Alp\"oge's theorems]}.
+Hexagon 2612.00884v1, 2026. Withdrawn by the submitter.
+Cited for the example in Proposition~3.8 only.
+
+\bibitem[Alp\"oge et~al.(2026)]{AAC}
+L.~Alp\"oge, Anonymous, and Claude.
+\emph{Arithmetic}, project 03, 2026.
+\href{https://alpo.ge/statements_only.tar.gz}{Original statements},
+\href{https://github.com/AndrewVSutherland/alpoge-anon-claude/blob/d4095ece07abc1a29b3b774a14932f72dc158b13/statements/ErdosSzemeredi.lean}{readable statement}
+and \href{https://github.com/AndrewVSutherland/alpoge-anon-claude/blob/d4095ece07abc1a29b3b774a14932f72dc158b13/projects/03-effective-mordell-skolem-ridout/src/Statements/ErdosSzemerediProved.lean}{proof entry}
+in A.~V.~Sutherland's edition, revision \texttt{d4095ece07ab}.
+
+\bibitem[Bloom et~al.(2026)]{BSSZ}
+T.~F.~Bloom, W.~Sawin, C.~Schildkraut, and D.~Zhelezov.
+\href{https://arxiv.org/abs/2605.28781v1}{The sum-product conjecture is
+false for real numbers}. arXiv:2605.28781v1, 2026.
+
+\bibitem[Bourgain and Chang(2009)]{BC}
+J.~Bourgain and M.-C.~Chang.
+\href{https://doi.org/10.1007/s11854-009-0033-0}{Sum-product theorems
+in algebraic number fields}. \emph{Journal d'Analyse Math\'ematique},
+109, 253--277, 2009.
+
+\bibitem[Erd\H{o}s and Szemer\'edi(1983)]{ES}
+P.~Erd\H{o}s and E.~Szemer\'edi.
+\href{https://doi.org/10.1007/978-3-0348-5438-2_19}{On sums and products
+of integers}. In \emph{Studies in Pure Mathematics}, pages 213--218.
+Birkh\"auser, 1983.
+
+\bibitem[Petridis(2011)]{Petridis}
+G.~Petridis.
+\href{https://arxiv.org/abs/1101.3507v3}{New proofs of Pl\"unnecke-type
+estimates for product sets in groups}. arXiv:1101.3507v3, 2011.
+
+\bibitem[Sernau(2026)]{LS}
+L.~Sernau.
+\href{https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/Theorems/SumProduct.lean}{The Erd\H{o}s--Szemer\'edi sum-product conjecture}.
+See also the \href{https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/New/Corollaries/SumProduct/Explicit.lean}{proof of the explicit estimates} in \emph{abc-lean}, revision \texttt{6b1a33c1a329}, 2026.
+
+\bibitem[Sutherland(2026a)]{Suth}
+A.~V.~Sutherland.
+\href{https://math.mit.edu/~drew/alpoge-anon-claude/}{Verification
+files for Lean proofs of the Alp\"oge--Anonymous--Claude results}.
+\href{https://math.mit.edu/~drew/alpoge-anon-claude/projects/03-effective-mordell-skolem-ridout/index.html#ErdosSzemerediProved}{Statement 19, project 03}, 2026a.
+
+\bibitem[Sutherland(2026b)]{SuthS}
+A.~V.~Sutherland.
+\href{https://math.mit.edu/~drew/abc-lean/}{Verification files for shorter
+Lean proofs of Alp\"oge--Anonymous--Claude results by Sernau}. 2026b.
+
+\bibitem[Yu(2026)]{Yu}
+B.~Yu.
+\href{https://hexagonmath.org/2612.04184v2}{Planar unit distances and real
+sum-product bounds from a common family of number fields}.
+Hexagon 2612.04184v2, 2026.
+\href{https://github.com/spiderduckpig/real-sum-product-1898969/blob/eb2089e0feb21988d1a6eda163854896fd91997d/Solution.lean#L26-L31}{Lean statement and proof},
+\href{https://data.palomar-registry.org/entries/PALOMAR-2026-12-19-000105-v1.json}{Palomar registration 2026-12-19-000105-v1}.
+
+\end{thebibliography}
+
+\medskip
+{\small\noindent Original text is available under
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}
+to the extent applicable. Attribute by title and version.
+Third-party materials retain their own terms. Draft of 31 December 2026.\par}
+\end{document}
