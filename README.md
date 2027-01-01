@@ -1,5 +1,7 @@
 # Sum-Product Growth from Individual Degree Bounds
 
+[简体中文](README.zh.md)
+
 Research draft v1.0.0 of 31 December 2026 · [Paper](manuscript/paper.pdf) · [TeX](manuscript/paper.tex) · [Targets](lean/Targets.lean) · [Lean entry points](lean/Check.lean)
 
 Take the square roots of many different primes. Each one satisfies a quadratic equation, yet putting them all in a single field can require exponential degree. Can this freedom keep both the sums and the products small? The answer is no. We prove near-maximal growth at every fixed number of terms, even when the elements come from different number fields.
